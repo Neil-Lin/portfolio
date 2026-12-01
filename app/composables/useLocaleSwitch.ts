@@ -19,14 +19,21 @@ export async function useLocaleSwitch() {
     return code === "en" ? "/en/blog/" : "/blog/";
   };
 
-  // 語言選單（頁首、頁尾）共用的清單；language 給語言名稱的 lang／hreflang 用（WCAG 3.1.2）
-  const supportedLocales = computed(() =>
-    locales.value.map(({ code, name, language }) => ({
-      code,
-      name: name ?? code,
-      language: language ?? code,
-    })),
-  );
+  // 語言選單（頁首、頁尾）共用的清單；language 給 hreflang 用，lang 給語言名稱用（WCAG 3.1.2）
+  // lang 只在和目前頁面語言不同時才輸出：與 <html lang> 相同的宣告多餘，Freego 會判定不通過
+  const supportedLocales = computed(() => {
+    const current = locales.value.find((l) => l.code === locale.value);
+    const currentLanguage = current?.language ?? locale.value;
+    return locales.value.map(({ code, name, language }) => {
+      const lang = language ?? code;
+      return {
+        code,
+        name: name ?? code,
+        language: lang,
+        lang: lang === currentLanguage ? undefined : lang,
+      };
+    });
+  });
 
   return { resolve, supportedLocales };
 }

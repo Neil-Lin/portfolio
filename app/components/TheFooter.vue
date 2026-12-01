@@ -18,7 +18,7 @@
           >
             <span class="visually-hidden">{{ $t("action.switch") }}</span>
             <!-- 語言名稱用它自己的語言念（WCAG 3.1.2） -->
-            <span :lang="loc.language">{{ loc.name }}</span>
+            <span :lang="loc.lang">{{ loc.name }}</span>
           </nuxt-link>
         </span>
       </template>

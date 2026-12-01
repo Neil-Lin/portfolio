@@ -12,7 +12,7 @@
         v-for="loc in supportedLocales"
         :key="loc.code"
         :value="loc.code"
-        :lang="loc.language"
+        :lang="loc.lang"
         :selected="locale === loc.code"
       >
         {{ loc.name }}
