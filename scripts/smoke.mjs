@@ -71,6 +71,15 @@ for (const page of pages) {
   if (!html.includes('id="ak-jump"')) fail(`${page}：缺少「跳到主要內容」連結`);
   if (!html.includes("application/ld+json")) fail(`${page}：缺少結構化資料`);
   if (!html.includes('class="page-share"')) fail(`${page}：缺少分享按鈕的區塊`);
+  // 局部語言（WCAG 3.1.2）：子元素的 lang 不可和網頁同一種主要語言（Freego 會判定不通過）
+  const primary = lang.split("-")[0];
+  const dupLang = html.match(
+    new RegExp(`<(?!html[\\s>])[a-z][^>]*\\slang="${primary}(-[^"]*)?"`, "gi"),
+  );
+  if (dupLang)
+    fail(
+      `${page}：${dupLang.length} 個子元素的 lang 和網頁語言重複：${dupLang[0].slice(0, 80)}`,
+    );
 }
 
 // 3. 各功能頁的關鍵元素

@@ -13,13 +13,13 @@
           <code>text-autospace: {{ cell.on ? "normal" : "no-autospace" }}</code>
           <span>{{ cell.spaced ? text.spaced : text.unspaced }}</span>
         </figcaption>
-        <p lang="zh-Hant" class="text-autospace-demo__sample">
+        <p :lang="zhLang" class="text-autospace-demo__sample">
           {{ cell.spaced ? sampleSpaced : sampleUnspaced }}
         </p>
         <!-- 量寬度用：不換行的隱藏複本，畫面上的那段可以自由換行 -->
         <span
           :ref="(el) => setSample(cell.key, el)"
-          lang="zh-Hant"
+          :lang="zhLang"
           class="text-autospace-demo__ruler"
           >{{ cell.spaced ? sampleSpaced : sampleUnspaced }}</span
         >
@@ -40,6 +40,8 @@
 type Key = "off-unspaced" | "on-unspaced" | "off-spaced" | "on-spaced";
 
 // 範例文字固定用中文：text-autospace 處理的就是中文與英數之間的間距
+// 範例句是中文（text-autospace 要中文才有作用）：英文頁標 lang，中文頁和網頁相同就不標
+const zhLang = useContentLang("zh-Hant");
 const sampleUnspaced = "我用Chrome 141測試text-autospace，間距只有0.125em。";
 const sampleSpaced = "我用 Chrome 141 測試 text-autospace，間距只有 0.125em。";
 

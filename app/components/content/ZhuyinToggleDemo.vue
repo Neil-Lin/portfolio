@@ -23,7 +23,7 @@
         {{ text.rubyTitle }}
       </h3>
       <!-- 逐字各包一個 <ruby>：Chromium 只把每個 <ruby> 的第一個注音當描述，整句包一個會只剩第一個字 -->
-      <p class="zhuyin-demo__story zhuyin-demo__ruby" lang="zh-Hant-TW">
+      <p class="zhuyin-demo__story zhuyin-demo__ruby" :lang="zhLang">
         <template v-for="(item, i) in story" :key="i"
           ><ruby v-if="item.zhuyin"
             >{{ item.char }}<rt aria-hidden="true">{{ item.zhuyin }}</rt></ruby
@@ -37,13 +37,21 @@
         {{ text.fontTitle }}
       </h3>
       <!-- 「銀行」的「行」後面接 U+E01E1，在注音字型選到 ㄏㄤˊ；沒開注音時選擇符看不見 -->
-      <p class="zhuyin-demo__story zhuyin-demo__font" lang="zh-Hant-TW">
+      <p class="zhuyin-demo__story zhuyin-demo__font" :lang="zhLang">
         {{ fontStory }}
       </p>
     </section>
 
     <p class="demo__status">{{ statusText }}</p>
-    <p class="zhuyin-demo__note">{{ text.note }}</p>
+    <!-- 英文說明裡的中文字（行、銀行、ㄏㄤˊ）要標 lang，所以說明拆成片段 -->
+    <p class="zhuyin-demo__note">
+      <template v-for="(part, i) in text.note" :key="i"
+        ><span v-if="typeof part !== 'string'" :lang="part.lang">{{
+          part.text
+        }}</span
+        ><template v-else>{{ part }}</template></template
+      >
+    </p>
     <p class="demo__print">{{ text.print }}</p>
   </div>
 </template>
@@ -57,6 +65,8 @@ const FONT_FAMILY = "Bpmf Huninn Demo";
 const VS_HANG = "\u{E01E1}"; // 「行」的第二個讀音 ㄏㄤˊ
 
 const uid = useDemoId("zhuyin");
+// 故事是中文：英文頁要標 lang，中文頁和網頁相同就不標
+const zhLang = useContentLang("zh-Hant-TW");
 
 // 故事內容（兩種做法共用），zhuyin 是 ruby 用的注音
 const story = [
@@ -77,6 +87,7 @@ const story = [
 ];
 const fontStory = story.map((s) => s.char + (s.vs ?? "")).join("");
 
+type NotePart = string | { text: string; lang: string };
 type FontState = "idle" | "loading" | "loaded" | "failed";
 const on = ref(false);
 const fontState = ref<FontState>("idle");
@@ -94,7 +105,9 @@ const messages = {
       loaded: "注音字型已載入（本範例只含用到的字，約 6 KB）",
       failed: "注音字型載入失敗，做法二只會顯示國字",
     },
-    note: "兩種做法的 HTML 裡都是同一段國字。ruby 的注音寫在 <rt> 裡，並加上 aria-hidden；注音字型的注音畫在字形裡，「銀行」的「行」後面多一個看不見的選擇符，用來選 ㄏㄤˊ 這個讀音。",
+    note: [
+      "兩種做法的 HTML 裡都是同一段國字。ruby 的注音寫在 <rt> 裡，並加上 aria-hidden；注音字型的注音畫在字形裡，「銀行」的「行」後面多一個看不見的選擇符，用來選 ㄏㄤˊ 這個讀音。",
+    ] as NotePart[],
     print: "此處為互動範例，請在網頁上操作。",
   },
   en: {
@@ -111,7 +124,15 @@ const messages = {
       failed:
         "The Zhuyin font failed to load, so approach 2 shows only the characters",
     },
-    note: "Both approaches have the same Chinese text in the HTML. Ruby puts the Zhuyin in <rt> with aria-hidden; the Zhuyin font draws it inside the glyphs, and the 行 in 銀行 is followed by an invisible selector that picks the ㄏㄤˊ reading.",
+    note: [
+      "Both approaches have the same Chinese text in the HTML. Ruby puts the Zhuyin in <rt> with aria-hidden; the Zhuyin font draws it inside the glyphs, and the ",
+      { text: "行", lang: "zh-Hant-TW" },
+      " in ",
+      { text: "銀行", lang: "zh-Hant-TW" },
+      " is followed by an invisible selector that picks the ",
+      { text: "ㄏㄤˊ", lang: "zh-Hant-TW" },
+      " reading.",
+    ] as NotePart[],
     print: "This is an interactive demo. Try it on the web page.",
   },
 };

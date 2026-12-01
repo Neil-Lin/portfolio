@@ -113,7 +113,7 @@ DBS 強調它的工具「[does not access users' phone content]{lang="en"}」（
 
 有。Android 已經有官方機制，可以擋惡意程式、但不擋 TalkBack。全面封鎖是選擇，不是不得不。
 
-**App 分得出 TalkBack 和其他 App。** `AccessibilityManager.getEnabledAccessibilityServiceList()` 會列出每一個開著的無障礙服務（[Android 開發者文件](https://developer.android.com/reference/android/view/accessibility/AccessibilityManager "另開新視窗"){target="_blank" lang="en"}）。iOS 沒有第三方無障礙服務，App 只查得到 VoiceOver 等系統功能有沒有開（[Apple](https://developer.apple.com/documentation/uikit/uiaccessibility/isvoiceoverrunning "另開新視窗"){target="_blank" lang="en"}），目前也沒看到 iPhone 被擋的回報。
+**App 分得出 TalkBack 和其他 App。** `AccessibilityManager.getEnabledAccessibilityServiceList()` 會列出每一個開著的無障礙服務（[Android 開發者文件](https://developer.android.com/reference/android/view/accessibility/AccessibilityManager "另開新視窗"){target="_blank"}）。iOS 沒有第三方無障礙服務，App 只查得到 VoiceOver 等系統功能有沒有開（[Apple](https://developer.apple.com/documentation/uikit/uiaccessibility/isvoiceoverrunning "另開新視窗"){target="_blank" lang="en"}），目前也沒看到 iPhone 被擋的回報。
 
 **平台已經有「輔助工具」的身分標記。** Google Play 規定，只有為身心障礙者設計的服務，例如螢幕閱讀器、切換控制、語音輸入、點字，才能宣告 `isAccessibilityTool`；防毒、自動化、密碼管理器都不算（[Google Play 政策](https://support.google.com/googleplay/android-developer/answer/10964491 "另開新視窗"){target="_blank"}）。另外，Android 13 起，商店外安裝的 App 要開無障礙權限會先被系統擋下（[受限制的設定](https://support.google.com/android/answer/12623953?hl=zh-Hant "另開新視窗"){target="_blank"}），假短劇 App 反覆跳教學，就是在引導你繞過這一關。
 

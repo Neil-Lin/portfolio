@@ -24,7 +24,7 @@
       >
         {{ text.pay }}
       </button>
-      <span lang="en">
+      <span :lang="enLang">
         <button
           ref="enBtn"
           type="button"
@@ -81,6 +81,8 @@
 // 部落格文章用：ariaNotify() 與 live region 後備的對照範例
 // 用法：::aria-notify-demo
 const root = ref<HTMLElement | null>(null);
+// 英文按鈕：中文頁標 lang="en"，英文頁和網頁相同就不標
+const enLang = useContentLang("en");
 const cartBtn = ref<HTMLElement | null>(null);
 const payBtn = ref<HTMLElement | null>(null);
 const enBtn = ref<HTMLElement | null>(null);
@@ -172,7 +174,7 @@ function payFailed() {
 }
 
 function englishNotice() {
-  // 按鈕外層是 lang="en"，元素版 ariaNotify 會用英文發音
+  // 按鈕在英文內容裡（中文頁外層標 lang="en"），元素版 ariaNotify 會用英文發音
   send(enBtn.value, "Added to wishlist");
 }
 

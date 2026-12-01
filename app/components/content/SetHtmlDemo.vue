@@ -50,7 +50,9 @@ const output = ref("");
 const removed = ref<string[]>([]);
 const supported = ref<boolean | null>(null);
 
-const SAMPLE = `<button type="button" aria-expanded="false" aria-controls="menu">選單</button>
+// 範例 HTML 依語系切換：英文頁放中文標籤會變成沒標 lang 的中文（WCAG 3.1.2）
+const SAMPLES = {
+  "zh-Hant-TW": `<button type="button" aria-expanded="false" aria-controls="menu">選單</button>
 <ul id="menu" role="list">
   <li><a href="/about" aria-current="page">關於我</a></li>
 </ul>
@@ -59,9 +61,20 @@ const SAMPLE = `<button type="button" aria-expanded="false" aria-controls="menu"
 <input id="q" type="search" aria-describedby="hint">
 <p id="hint">輸入關鍵字</p>
 <div role="status" aria-live="polite">已儲存</div>
-<a href="javascript:alert(1)" onclick="alert(2)">危險連結</a>`;
+<a href="javascript:alert(1)" onclick="alert(2)">危險連結</a>`,
+  en: `<button type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+<ul id="menu" role="list">
+  <li><a href="/about" aria-current="page">About</a></li>
+</ul>
+<img src="/images/avatar.webp" alt="Neil's avatar">
+<label for="q">Search</label>
+<input id="q" type="search" aria-describedby="hint">
+<p id="hint">Enter keywords</p>
+<div role="status" aria-live="polite">Saved</div>
+<a href="javascript:alert(1)" onclick="alert(2)">Dangerous link</a>`,
+};
 
-const source = ref(SAMPLE);
+const source = ref(locale.value === "en" ? SAMPLES.en : SAMPLES["zh-Hant-TW"]);
 
 // 自訂允許清單：用 new Sanitizer() 取得預設清單，再加上常用的互動元素和無障礙屬性。
 // 直接傳 { elements, attributes } 會「取代」預設清單，ul、li、p 這些都會不見

@@ -11,11 +11,8 @@
     <div class="footer-container">
       <template v-if="supportedLocales.length != 0">
         <span v-for="loc in supportedLocales" :key="loc.code">
-          <nuxt-link
-            :to="resolve(loc.code)"
-            :hreflang="loc.language"
-            :title="$t('action.switch') + loc.name"
-          >
+          <nuxt-link :to="resolve(loc.code)" :hreflang="loc.language">
+            <!-- 不加 title：「switch to 繁體中文」中英混在一個屬性裡，沒辦法標局部語言；名稱已由下面兩個 span 組成 -->
             <span class="visually-hidden">{{ $t("action.switch") }}</span>
             <!-- 語言名稱用它自己的語言念（WCAG 3.1.2） -->
             <span :lang="loc.lang">{{ loc.name }}</span>

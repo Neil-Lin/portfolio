@@ -33,6 +33,7 @@
             <li
               v-for="(item, index) in product.target[$i18n.locale]"
               :key="index"
+              :lang="itemLang(item)"
             >
               {{ item }}
             </li>
@@ -47,6 +48,7 @@
             <li
               v-for="(item, index) in product.roles[$i18n.locale]"
               :key="index"
+              :lang="itemLang(item)"
             >
               {{ item }}
             </li>
@@ -61,6 +63,7 @@
             <li
               v-for="(item, index) in product.tools[$i18n.locale]"
               :key="index"
+              :lang="itemLang(item)"
             >
               {{ item }}
             </li>
@@ -81,6 +84,7 @@
             <li
               v-for="(item, index) in product.observe[$i18n.locale]"
               :key="index"
+              :lang="itemLang(item)"
             >
               {{ item }}
             </li>
@@ -95,6 +99,7 @@
             <li
               v-for="(item, index) in product.learn[$i18n.locale]"
               :key="index"
+              :lang="itemLang(item)"
             >
               {{ item }}
             </li>
@@ -109,6 +114,7 @@
             <li
               v-for="(item, index) in product.research[$i18n.locale]"
               :key="index"
+              :lang="itemLang(item)"
             >
               {{ item }}
             </li>
@@ -124,6 +130,7 @@
           <li
             v-for="(item, index) in product.output[$i18n.locale]"
             :key="index"
+            :lang="itemLang(item)"
           >
             {{ item }}
           </li>
@@ -195,6 +202,12 @@ const runtimeConfig = useRuntimeConfig();
 // 首圖不是 lazy，直接用這個值；其餘 lazy 的圖寫成 "auto, …"，這個值只給不支援 auto 的瀏覽器。
 const DETAIL_SIZES = "(width <= 768px) calc(100vw - 68px), 72vw";
 const route = useRoute();
+
+// 英文頁的清單項目若是中文（例如公司名稱「企查查」），標上 lang 讓報讀軟體用中文念（WCAG 3.1.2）
+const CJK = /[\u3100-\u312F\u3400-\u9FFF\uF900-\uFAFF]/;
+function itemLang(item: string) {
+  return locale.value === "en" && CJK.test(item) ? "zh-Hant-TW" : undefined;
+}
 
 function getProductSlug(value: unknown): string {
   const slug = Array.isArray(value) ? value[0] : value;
