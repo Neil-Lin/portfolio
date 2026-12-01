@@ -8,7 +8,7 @@
 
 `scripts/smoke.mjs`（`pnpm generate && pnpm test:smoke`，CI 每個 PR 都會跑）逐頁檢查以下幾項，任何一項不符合，CI 就會失敗：
 
-1. `<html lang>` 符合語系：中文 `zh-Hant-TW`、英文 `en-US`
+1. `<html lang>` 符合語系：中文 `zh-Hant-TW`、英文 `en-US`；子元素的 `lang` 不可和網頁是同一種主要語言（例如中文頁的 `lang="zh-Hant"`），Freego 會判定不通過
 2. `<h1>` 恰好一個（例外：`html-nested-h1` 文章本身在示範巢狀 h1）
 3. 有「跳到主要內容」連結 `#ak-jump`
 4. 無障礙聲明頁有回報信箱，且最後檢視日期（`reviewedAt`）不超過 12 個月
@@ -33,7 +33,11 @@
 - 另開視窗的連結用 `target="_blank"`，`title` 加上「(另開視窗)」；↗ 符號由 CSS 自動加上
 - 示範實驗性功能的部落格範例，要加 `::feature-support` 顯示讀者的瀏覽器是否支援
 - 外文的句子和標題要標語言（WCAG 3.1.2）：中文頁的英文引文、介面文字、英文文件標題標 `lang="en"`；英文頁的中文與注音標 `lang="zh-Hant-TW"`（簡體 `zh-Hans`）。專有名詞、產品名、技術名詞、程式碼不用標
+  - 只標和網頁不同的語言：和 `<html lang>` 同一種語言的 `lang` 是多餘的，Freego 會判定不通過（`pnpm test:smoke` 也會擋）
   - 文章裡的寫法：`[English sentence.]{lang="en"}`；整個連結都是外文時寫在連結後面 `{target="_blank" lang="en"}`；一整段用 `::div{lang="en"}`
+  - 連結上的 `{lang}` 由 `ProseA.vue` 移到包住連結文字的 `<span>`，`title`（「另開新視窗」）維持網頁語言；不要改回放在 `<a>` 上
+  - 中英頁共用的元件（範例、選單）不要寫死 `lang`：用 `useContentLang("zh-Hant-TW")` 這類寫法，和網頁同語言時不輸出；語言選單用 `useLocaleSwitch()` 的 `lang` 欄位
+  - 一個屬性（`title`、`aria-label`、`alt`）裡不能中英混寫，屬性沒辦法標局部語言：改寫成單一語言，或拿掉多餘的屬性
   - 連結文字裡不能只標一部分（輸出會掉 `lang`）：把外文標題當連結文字，中文說明移到連結外面
   - `pnpm check:lang` 會列出可能漏標的地方（只提醒、不擋 build）
 
