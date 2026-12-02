@@ -22,7 +22,7 @@ export interface MeasureItem {
 export const accessibilityStatement = {
   /** 最後檢視日期（YYYY-MM-DD），不是 build date */
   reviewedAt: "2026-11-23",
-  contactEmail: "unclea11yuncle@gmail.com",
+  contactEmail: "a11yunclea11y@gmail.com",
   badgeUrl:
     "https://accessibility.moda.gov.tw/Applications/Detail?category=20250820134645",
 
