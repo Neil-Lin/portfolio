@@ -63,7 +63,5 @@ PR 與 main 由 GitHub Actions（`.github/workflows/ci.yml`）依序執行 lint�
 
 ## 技術備註
 
-- `pnpm-workspace.yaml` 的 `overrides: { vue-router: 5.4.0 }` 為相依性釘版，
-  升級 Nuxt 時請測試後再評估是否移除。
 - robots.txt 含 `Content-Signal: ai-train=no, search=yes, ai-input=yes`
   （允許搜尋與 AI 輸入，拒絕模型訓練），由 `nuxt.config.ts` 的 `aiReady.contentSignal`（nuxt-ai-ready）寫入。

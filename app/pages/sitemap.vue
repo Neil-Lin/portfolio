@@ -76,12 +76,10 @@
                   <kbd>Control</kbd> + <kbd>Option</kbd> +
                   <kbd>{{ $t("words.shortcutLetter") }}</kbd>
                   {{ $t("words.or") }} <kbd>Control</kbd> + <kbd>Alt</kbd> +
-                  <kbd>{{ $t("words.shortcutLetter") }}</kbd
-                  ><br />
+                  <kbd>{{ $t("words.shortcutLetter") }}</kbd><br />
                   Firefox 14 {{ $t("words.versionAbove") }}:
                   <kbd>Control</kbd> + <kbd>Alt</kbd> +
-                  <kbd>{{ $t("words.shortcutLetter") }}</kbd
-                  ><br />
+                  <kbd>{{ $t("words.shortcutLetter") }}</kbd><br />
                   Firefox 13 {{ $t("words.versionBelow") }}:
                   <kbd>Control</kbd> +
                   <kbd>{{ $t("words.shortcutLetter") }}</kbd>
@@ -90,8 +88,8 @@
               <tr>
                 <th scope="row">Internet Explorer</th>
                 <td rowspan="3">
-                  <kbd>Alt</kbd> + <kbd>{{ $t("words.shortcutLetter") }}</kbd
-                  ><br />
+                  <kbd>Alt</kbd> +
+                  <kbd>{{ $t("words.shortcutLetter") }}</kbd><br />
                   <kbd>Alt</kbd> + <kbd>Shift</kbd> +
                   <kbd>{{ $t("words.shortcutLetter") }}</kbd>
                 </td>
@@ -102,8 +100,7 @@
                 <td></td>
                 <td rowspan="3">
                   <kbd>Control</kbd> + <kbd>Option</kbd> +
-                  <kbd>{{ $t("words.shortcutLetter") }}</kbd
-                  ><br />
+                  <kbd>{{ $t("words.shortcutLetter") }}</kbd><br />
                   <kbd>Control</kbd> + <kbd>Option</kbd> + <kbd>Shift</kbd> +
                   <kbd>{{ $t("words.shortcutLetter") }}</kbd>
                 </td>

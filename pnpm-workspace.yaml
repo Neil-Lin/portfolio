@@ -13,18 +13,11 @@ minimumReleaseAge: 1440
 # （Skipped trust downgrades rejected by trustPolicy），所以升級後要看警告、逐一比對版本。
 # 範圍內沒有其他版本時才會失敗。說明見 docs/package-manager.md
 trustPolicy: no-downgrade
-trustPolicyExclude:
-  # 同一位維護者 2.5.0 用 CI 發布（有來源證明），30 分鐘後手動發布 3.0.0-pre1（沒有）。
-  # 經由 @vite-pwa/nuxt → workbox-build 引入。只排除這一個版本，之後的版本照常檢查。
-  - "@trickfilm400/rollup-plugin-off-main-thread@3.0.0-pre1"
 
 # 允許執行安裝腳本的套件，沒列出的一律不執行
 allowBuilds:
   esbuild: true
   unrs-resolver: true
-
-overrides:
-  vue-router: 5.4.0
 
 # @nuxtjs/mdc 是 @nuxt/content 的間接依賴。Nuxt 會叫 Vite 預先打包 `@nuxtjs/mdc > remark-gfm` 等套件，
 # Vite 要從專案根目錄找得到 @nuxtjs/mdc 才行；pnpm 預設不會把間接依賴放到根目錄，

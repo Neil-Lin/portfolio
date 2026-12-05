@@ -22,9 +22,8 @@
 |---|---|---|
 | `minimumReleaseAge: 1440` | 發布未滿 24 小時的版本不安裝 | **一定要明確寫出來**：pnpm 只有在使用者自己設定時才把 `minimumReleaseAgeStrict` 設為 true；只靠預設值時，找不到夠舊的版本會退而安裝新版本 |
 | `trustPolicy: no-downgrade` | 不安裝信任等級下降的版本（例如原本有來源證明、新版沒有） | 預設不開啟。**不一定讓安裝失敗**，見下方 |
-| `trustPolicyExclude` | 排除已確認的誤報 | 只排除確切版本，見下方 |
 | `allowBuilds` | 允許執行安裝腳本的套件 | esbuild、unrs-resolver。`better-sqlite3`、`sharp` 附預先編譯檔，不需要 |
-| `overrides` | 從 `package.json` 搬過來 | `vue-router: 5.4.0` |
+| `overrides` | 從 `package.json` 搬過來 | 原本是 `vue-router: 5.4.0`，2026-12-05 升到 Nuxt 4.7.1 時移除（Nuxt 要 `^5.5.1`、i18n 要 `^5.5.3`，釘舊版反而不相容） |
 
 `engineStrict: true` 原本是 `.npmrc` 的 `engine-strict=true`；pnpm 12 不讀這一行（實測：在 Node 22 照樣安裝；改寫在 `pnpm-workspace.yaml` 後就會擋下），所以搬到這裡並刪掉 `.npmrc`（另一行 `registry=` 是預設值）。
 
@@ -34,7 +33,7 @@
 
 ## 實測時擋下的東西
 
-- **`trustPolicy` 擋下 `@trickfilm400/rollup-plugin-off-main-thread@3.0.0-pre1`**（經由 `@vite-pwa/nuxt` → `workbox-build`）。查 npm 紀錄：同一位維護者 2.5.0 由 CI 發布、有來源證明，30 分鐘後手動發布 3.0.0-pre1、沒有來源證明。判斷為誤報，只排除這個版本；`workbox-build` 換到新版後可以移除這條例外。
+- **`trustPolicy` 擋下 `@trickfilm400/rollup-plugin-off-main-thread@3.0.0-pre1`**（經由 `@vite-pwa/nuxt` → `workbox-build`）。查 npm 紀錄：同一位維護者 2.5.0 由 CI 發布、有來源證明，30 分鐘後手動發布 3.0.0-pre1、沒有來源證明。判斷為誤報，曾用 `trustPolicyExclude` 只排除這個版本。2026-12-05 升到 `@vite-pwa/nuxt` 2.0.5 後不再用到這個套件，例外已移除。要再排除誤報時，同樣只寫確切版本。
 - **冷卻期擋下 `semver@6.3.2`**（`pnpm import` 重新解析時選到，發布未滿一天）。沒有加例外，等滿 24 小時後才正式搬移。
 
 ## 為什麼釘死 pnpm 版本

@@ -25,28 +25,28 @@
     "check:lang": "node scripts/check-lang.mjs"
   },
   "dependencies": {
-    "@nuxt/content": "^3.16.2",
-    "@nuxt/fonts": "^1.0.1",
-    "@nuxtjs/seo": "^6.0.1",
+    "@nuxt/content": "^3.17.0",
+    "@nuxt/fonts": "^1.2.2",
+    "@nuxtjs/seo": "^6.1.0",
     "@resvg/resvg-js": "^2.6.2",
-    "better-sqlite3": "^13.0.3",
-    "nuxt": "^4.6.2",
-    "satori": "^0.47.0",
-    "vue": "^3.5.44"
+    "better-sqlite3": "^13.2.0",
+    "nuxt": "^4.7.1",
+    "satori": "^0.47.1",
+    "vue": "^3.5.47"
   },
   "devDependencies": {
     "@nuxt/eslint": "^1.17.0",
-    "@nuxtjs/i18n": "^10.6.0",
-    "@types/node": "^26.6.5",
-    "@vite-pwa/nuxt": "^1.1.1",
-    "eslint": "^10.13.0",
-    "eslint-config-prettier": "^10.1.8",
+    "@nuxtjs/i18n": "^10.8.0",
+    "@types/node": "^26.6.11",
+    "@vite-pwa/nuxt": "^2.0.5",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.1.9",
     "eslint-plugin-prettier": "^5.5.7",
-    "fontless": "^1.3.2",
-    "nuxi": "^4.0.1",
-    "prettier": "^3.9.10",
-    "sharp": "^0.35.5",
+    "fontless": "^1.4.0",
+    "nuxi": "^4.1.1",
+    "prettier": "^3.10.2",
+    "sharp": "^0.35.6",
     "typescript": "^6.0.3",
-    "vue-tsc": "^3.3.13"
+    "vue-tsc": "^3.3.14"
   }
 }

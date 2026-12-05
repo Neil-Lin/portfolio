@@ -28,8 +28,7 @@
     >
       {{ text.before }}
       <a ref="link" :href="text.href" class="tdi-demo__link">
-        {{ text.linkText }}</a
-      >{{ text.after }}
+        {{ text.linkText }}</a>{{ text.after }}
     </p>
 
     <dl class="attr-demo__readout" :class="{ 'is-mismatch': fails }">

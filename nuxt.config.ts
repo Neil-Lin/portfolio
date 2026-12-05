@@ -244,11 +244,8 @@ export default defineNuxtConfig({
   // 提前啟用 Nuxt 5 的行為（Nuxt 4.2 起支援），讓升級 Nuxt 5 時不會有意外
   future: { compatibilityVersion: 5 },
   experimental: {
-    // Nuxt 5 預設關閉伺服器端自動匯入，但 @nuxtjs/i18n 10.6 的伺服器程式還從 #imports 匯入
-    // useRuntimeConfig，關掉會讓 build 失敗。等 i18n 支援 Nuxt 5 後拿掉。
-    nitroAutoImports: true,
-    // Nuxt 5 預設開啟型別化路由，但 @nuxtjs/i18n 10.6 的 localePath() 型別還不接受
-    // "/blog" 這類路徑字串（vue-router 5 的型別化路由）。等 i18n 跟上後拿掉。
+    // Nuxt 5 預設開啟型別化路由，但 @nuxtjs/i18n 的 localePath() 型別還不接受
+    // "/blog" 這類路徑字串（vue-router 5 的型別化路由；10.8 實測仍是如此）。等 i18n 跟上後拿掉。
     typedPages: false,
   },
   devtools: { enabled: false },
@@ -391,7 +388,11 @@ export default defineNuxtConfig({
         },
       ],
     },
-    workbox: {
+    // 2.0 起 workbox 改名 generateSW。2.0 預設會預先快取所有 JS、CSS、HTML（約 58 MB），
+    // 而 service worker 抓的 HTML 不會被 Cloudflare 注入 GTM，所以用 globPatterns: [] 維持
+    // 1.x 的行為：只預先快取 webmanifest 與各頁的 payload JSON（約 142 筆）。
+    generateSW: {
+      globPatterns: [],
       navigateFallback: null,
       cleanupOutdatedCaches: true,
       // Nuxt 5 相容模式下 PWA 套件讀到的 Vite sourcemap 設定會變，明確關掉，不輸出 sw.js.map

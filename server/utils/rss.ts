@@ -22,12 +22,7 @@ export async function buildBlogRss(
   const config = useRuntimeConfig();
   const base = config.public.baseUrl as string;
 
-  // @nuxt/content 的 queryCollection 型別還只接受 h3 v1 的 H3Event；
-  // nuxt/server 的 event 在 Nuxt 4.6 實測可以直接用，等 Content 支援 Nuxt 5 再拿掉這個轉型
-  const contentEvent = event as unknown as Parameters<
-    typeof queryCollection
-  >[0];
-  const docs = await queryCollection(contentEvent, collection)
+  const docs = await queryCollection(event, collection)
     .where("draft", "=", false)
     .order("date", "DESC")
     .all();
