@@ -4,7 +4,7 @@
 
 ## 結論
 
-改用 **pnpm 12.16.1**，版本釘死在 `package.json` 的 `packageManager`；Cloudflare Pages 用環境變數 `PNPM_VERSION = 12.16.1`（正式與預覽環境都要設）。
+改用 **pnpm 12.26.0**，版本釘死在 `package.json` 的 `packageManager`；Cloudflare Pages 用環境變數 `PNPM_VERSION = 12.26.0`（正式與預覽環境都要設）。
 
 ## 為什麼不是 npm
 

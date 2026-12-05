@@ -9,7 +9,7 @@ Nuxt 4 + Vue 3 + TypeScript，SSR + Prerender。
 套件管理用 **pnpm 12**（版本釘在 `package.json` 的 `packageManager`），安全設定在 `pnpm-workspace.yaml`，選擇理由見 `docs/package-manager.md`。
 
 ```bash
-npm i -g pnpm@12.16.1   # 第一次：安裝 pnpm（Node 26 不內建 corepack）
+npm i -g pnpm@12.26.0   # 第一次：安裝 pnpm（Node 26 不內建 corepack）
 pnpm install
 pnpm dev           # 開發伺服器 http://localhost:3000
 pnpm lint          # ESLint 檢查
