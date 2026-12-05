@@ -31,7 +31,7 @@
     "@resvg/resvg-js": "^2.6.2",
     "better-sqlite3": "^13.2.0",
     "nuxt": "^4.7.1",
-    "satori": "^0.47.1",
+    "satori": "^0.64.3",
     "vue": "^3.5.47"
   },
   "devDependencies": {

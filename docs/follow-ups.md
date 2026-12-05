@@ -12,14 +12,10 @@
 
 ## 等上游更新
 
-- [ ] **satori 升級到 0.47 以上**
-  - 原因：`@nuxtjs/seo` 6 內建的 OG 圖片套件原本只支援到 satori 0.47，強制升級會讓 OG 圖片產生失敗。
-  - 現況（2026-12-05）：`nuxt-og-image` 7.3.1 的 peer 已改成 `satori >=0.47.1`，可以試升到 0.64；還沒實測。
-  - 升級後要檢查中文 OG 圖片（字型、粗體、換行、截斷、浮水印位置）。
 - [ ] **TypeScript 7**
   - 條件：`vue-tsc` 支援 TypeScript 7（Go 版編譯器）。在那之前維持 TypeScript 6。
-- [ ] **剩下的 `pnpm audit` 項目**（2026-12-05：4 moderate、21 high，升級前是 81 個含 1 critical）
-  - 都在建置工具的相依裡：`@nuxtjs/robots` 底下的 tar、minimatch，`@nuxt/content` 底下的 ws（socket.io-client）與 zod 3，satori 底下的 fflate。網站是靜態檔，訪客碰不到，影響只在建置環境。
+- [ ] **剩下的 `pnpm audit` 項目**（2026-12-06：3 moderate、21 high，升級前是 81 個含 1 critical）
+  - 都在建置工具的相依裡：`@nuxtjs/robots` 底下的 tar、minimatch，`@nuxt/content` 底下的 ws（socket.io-client）與 zod 3。網站是靜態檔，訪客碰不到，影響只在建置環境。
   - 條件：上游更新相依。每次升級後跑 `pnpm audit --prod` 看數字。
 
 ## 部署後要確認
