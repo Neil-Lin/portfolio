@@ -18,11 +18,6 @@
   - 都在建置工具的相依裡：`@nuxtjs/robots` 底下的 tar、minimatch，`@nuxt/content` 底下的 ws（socket.io-client）與 zod 3。網站是靜態檔，訪客碰不到，影響只在建置環境。
   - 條件：上游更新相依。每次升級後跑 `pnpm audit --prod` 看數字。
 
-## 部署後要確認
-
-- [ ] `@vite-pwa/nuxt` 2.0.5：用真的瀏覽器看 DevTools 的 Application，`sw.js` 換成新版、只有一個 precache 快取；GTM 與 CF Web Analytics 仍有送出。
-- [ ] 給 AI 讀的 `.md` 版本（例如 `/blog/html-sethtml.md`），回應的 `Content-Type` 有沒有帶 `charset=utf-8`，中文是否正常顯示。
-
 ## 備註
 
 - **建置時的兩個已知警告**（2026-12-05）：
