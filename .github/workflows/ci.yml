@@ -24,6 +24,9 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version-file: .node-version
+          # .node-version 只寫大版本（26）。預設會先用 runner 上已有的 26.x，可能落後；
+          # check-latest 讓每次都檢查並下載最新的 26.x（例如安全更新）。
+          check-latest: true
           # package.json 有 packageManager 時 v5 會自動開 pnpm 快取，但 pnpm 下一步才安裝
           package-manager-cache: false
 

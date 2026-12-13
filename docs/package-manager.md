@@ -48,6 +48,15 @@
 2. 改 `package.json` 的 `packageManager` 和 Cloudflare 的 `PNPM_VERSION`（正式、預覽兩組）。
 3. 本機 `npm i -g pnpm@<版本>`，`pnpm install`、`pnpm generate`、`pnpm lint`、`pnpm typecheck` 都通過後再 push。
 
+## Node 版本
+
+`.node-version` 只寫大版本 `26`（`package.json` 的 `engines` 是 `>=26 <27`），本機、CI、Cloudflare 都讀這個檔。目標是大版本固定、每次部署用最新的 26.x，安全更新不用改檔案就會套用。和 pnpm 不同，Node 不釘完整版本號。
+
+- **CI**：`actions/setup-node` 預設會先用 runner 上已有的 26.x，所以加了 `check-latest: true`，每次都檢查並下載最新版（官方文件 `docs/advanced-usage.md` 的 Check latest version）。
+- **Cloudflare Pages**：官方文件（build image，2026-11-28）只寫支援 `.node-version`、`.nvmrc` 與 `NODE_VERSION` 環境變數，沒寫只寫大版本時怎麼解析、`NODE_VERSION` 與 `.node-version` 哪個優先。所以 Cloudflare 後台**不要設 `NODE_VERSION`**，並以建置紀錄確認實際裝的版本；如果它不會解析成最新的 26.x，就只能改成釘完整版本號。
+- **本機**：用 nvm，`nvm install 26 --reinstall-packages-from=current` 升到最新的 26.x。
+- **升大版本（27）**：改 `.node-version` 與 `engines`，跑完 install、lint、typecheck、generate、`pnpm test:smoke` 再 push。
+
 ## 新增需要安裝腳本的套件時
 
 安裝失敗並列出被擋的套件 → 確認那個套件真的需要腳本（很多只是檢查或下載預先編譯檔）→ 加進 `allowBuilds`，或設為 `false` 明確拒絕。
