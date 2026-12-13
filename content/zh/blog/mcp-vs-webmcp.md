@@ -11,6 +11,7 @@ tags:
   - 無障礙網頁設計
   - Accessibility
   - A11Y
+translationKey: mcp-vs-webmcp
 category: accessibility
 draft: false
 ---
