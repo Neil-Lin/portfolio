@@ -25,6 +25,10 @@ body {
   /* 中文與英文、數字之間自動補 1/8 em 間距；已手打空白的地方不會重複加。
      說明文章：content/zh/blog/text-autospace.md（英文版同名） */
   text-autospace: normal;
+  /* 行首的全形開括號（「（『《 等）只佔半個字寬，貼齊左緣。預設 normal 在行首保留一個字寬，
+     相鄰標點（如 ）」）兩者都會擠壓。字型要有 OpenType halt/chws 才有效果，Noto Sans TC 有；
+     只有 Chromium 支援，其他瀏覽器照原樣顯示。 */
+  text-spacing-trim: trim-start;
   font-size: var(--font-size-base, 1rem);
   font-family: var(--font-family);
   font-optical-sizing: auto;
