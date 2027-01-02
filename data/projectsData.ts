@@ -672,7 +672,7 @@ export const projectsData: Project[] = [
   {
     id: 25,
     slug: "ntl-exbook",
-    clickable: true,
+    clickable: false,
     link: "https://exbook.ntl.edu.tw/",
     heroImage: {
       "zh-Hant-TW": [
@@ -698,7 +698,7 @@ export const projectsData: Project[] = [
       en: "To prevent the loss of ancient books, the National Taiwan Library has established a platform for scholars across the country to verify whether their collections are rare books. Through matching, precious materials can be preserved and circulated.",
     },
     platform: ["web"],
-    yearRange: { start: 2025, end: null },
+    yearRange: { start: 2025, end: 2026 },
     roles: {
       "zh-Hant-TW": ["UI", "切版"],
       en: ["UI", "Layout"],
@@ -839,6 +839,42 @@ export const projectsData: Project[] = [
     },
     platform: ["web"],
     yearRange: { start: 2025, end: null },
+    roles: {
+      "zh-Hant-TW": ["UI", "切版"],
+      en: ["UI", "Layout"],
+    },
+  },
+  {
+    id: 30,
+    slug: "ntl-herc",
+    clickable: true,
+    link: "https://herc.ntl.edu.tw/",
+    heroImage: {
+      "zh-Hant-TW": [
+        {
+          src: "/images/ntl-herc-thumbnail.webp",
+          figcaption: "本土教育資源資料庫首頁截圖",
+        },
+      ],
+      en: [
+        {
+          src: "/images/ntl-herc-thumbnail.webp",
+          figcaption:
+            "Local Education Resources Database - home page screenshot",
+        },
+      ],
+    },
+    name: {
+      "zh-Hant-TW": "國立臺灣圖書館-本土教育資源資料庫",
+      en: "National Taiwan Library - Local Education Resources Database",
+    },
+    intro: {
+      "zh-Hant-TW":
+        "國立臺灣圖書館將徵集到的本土教育資源與特藏圖書數位化，並串連各機關（構）的數位資源，提供全國教師與研究者整合查詢，也能從地圖瀏覽各地的典藏。",
+      en: "The National Taiwan Library digitizes local education materials and special collections, and links to digital resources from other institutions, giving teachers and researchers across Taiwan one place to search. Visitors can also browse holdings by region on a map.",
+    },
+    platform: ["web"],
+    yearRange: { start: 2026, end: null },
     roles: {
       "zh-Hant-TW": ["UI", "切版"],
       en: ["UI", "Layout"],

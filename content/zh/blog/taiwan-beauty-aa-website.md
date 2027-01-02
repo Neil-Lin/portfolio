@@ -2,7 +2,7 @@
 title: 通過臺灣 AA 級無障礙網頁標章且美觀的網站
 description: "收集通過臺灣 AA 級無障礙網頁標章、同時兼顧美觀與 UI 的網站，證明無障礙與設計美感可以並存。"
 date: 2022-06-10
-updatedAt: 2026-11-27
+updatedAt: 2026-12-31
 tags:
   - 無障礙網頁設計
   - 無障礙
@@ -22,7 +22,6 @@ draft: false
 - [金門觀光旅遊網](https://kinmen.travel/ "另開新視窗"){target="_blank"}
 - [新北協拍中心](https://www.filmassist.ntpc.gov.tw/ "另開新視窗"){target="_blank"}
 - [農產品初級加工場](https://mpa.afa.gov.tw/ "另開新視窗"){target="_blank"}
-- [臺灣人文學者珍藏圖書媒合平臺](https://exbook.ntl.edu.tw/ "另開新視窗"){target="_blank"}
 - [經濟部產業發展署臺灣製產品 MIT 微笑標章網站](https://keid.nat.gov.tw/mittw/ "另開新視窗"){target="_blank"}
 - [高雄市政府環境保護局](https://ksepb.kcg.gov.tw/ "另開新視窗"){target="_blank"}
 - [雲林縣街頭藝人資訊平台](https://buskers.yunlin.gov.tw/ "另開新視窗"){target="_blank"}
